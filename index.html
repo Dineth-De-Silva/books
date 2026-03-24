@@ -42,7 +42,7 @@
                   limit: 1,
                   namespace: 0,
                   format: "json",
-                  origin: location.origin,
+                  origin: "*",
                 });
 
                 fetch(`${url}?${params}`)
