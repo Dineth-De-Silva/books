@@ -2,61 +2,19 @@
 <html>
   <head>
     <meta charset="UTF-8" />
+    <link rel="stylesheet" href="./style.css" />
     <title>PDF Viewer</title>
   </head>
 
   <body>
-    <div style="height: 100vh; display: flexbox">
-      <iframe
-        id="iframe"
-        src="./pdfjs/web/viewer.html?file=../../../../books/python.pdf#toolbar=false"
-        title="pdf viewer"
-        frameborder="0"
-        width="100%"
-        height="600px"
-      >
-      </iframe>
-      <iframe src="https://en.wikipedia.org/wiki/WSL2"></iframe>
-    </div>
-    <script>
-      const iframe = document.getElementById("iframe");
-      iframe.addEventListener("load", () => {
-        innerDoc = iframe.contentDocument || iframe.contentWindow.document;
-        const viewer = innerDoc.getElementById("viewer");
-        viewer.addEventListener("mouseup", () => {
-          const selection = iframe.contentWindow.getSelection();
-          if (selection.rangeCount > 0) {
-            // Get the range of the selection
-            const range = selection.getRangeAt(0);
-
-            // Check if the selected range is contained within the container element
-            if (viewer.contains(range.commonAncestorContainer)) {
-              // Get the selected text as a string
-              selectedText = selection.toString();
-              if (selectedText.length > 1) {
-                var url = "https://en.wikipedia.org/w/api.php";
-
-                var params = new URLSearchParams({
-                  action: "opensearch",
-                  search: selectedText,
-                  namespace: "*",
-                  origin: "*",
-                });
-
-                fetch(`${url}?${params}`)
-                  .then(function (response) {
-                    console.log(response.json());
-                  })
-                  .catch(function (error) {
-                    console.log(error);
-                  });
-              }
-            } else {
-              console.log("Selection is outside the viewer");
-            }
-          }
-        });
-      });
-    </script>
+    <iframe
+      id="iframe"
+      src="./pdfjs/web/viewer.html?file=../../../../books/python.pdf"
+      title="pdf viewer"
+      frameborder="0"
+    >
+    </iframe>
+    <iframe id="side_iframe" src="https://en.wikipedia.org/wiki/WSL2"></iframe>
+    <script src="./script.js"></script>
   </body>
 </html>

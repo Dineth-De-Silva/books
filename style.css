@@ -1,0 +1,44 @@
+@media (orientation: landscape) {
+  body {
+    display: flex;
+    height: 97vh;
+    flex-direction: row;
+  }
+  #iframe {
+    box-sizing: border-box;
+    display: block;
+    width: 60%;
+    margin: 5px;
+    margin-bottom: 0px;
+    border-radius: 5px;
+    border: 1px black solid;
+  }
+  #side_iframe {
+    box-sizing: border-box;
+    display: block;
+    margin: 5px;
+    margin-bottom: 0px;
+    border-radius: 5px;
+    border: 1px black solid;
+    padding: 5px;
+    width: 40%;
+  }
+}
+
+@media (orientation: portrait) {
+  body {
+    display: flex;
+    height: 99vh;
+    flex-direction: column;
+  }
+  #iframe {
+    box-sizing: border-box;
+    display: block;
+    height: 100%;
+    border-radius: 10px;
+    border: 1px black solid;
+  }
+  #side_iframe {
+    display: none;
+  }
+}
